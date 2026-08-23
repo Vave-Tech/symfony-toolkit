@@ -13,29 +13,16 @@ Scaffolds a brand-new FrankenPHP Symfony app (Symfony 8.1, `symfony new --webapp
 
 ## Install
 
-The function finds its templates in this order: `$SYMFONY_SCAFFOLD_TEMPLATES` > `templates/` next to the function file (repo checkout) > `~/.config/fish/symfony-scaffold/`.
+Symlink the function and the skills. The repo stays the single source of truth; edits apply immediately:
 
-**A. Use straight from the repo** (no install):
 ```sh
-source /path/to/symfony-toolkit/symfony-scaffold.fish
-symfony-scaffold my-app
+ln -s /path/to/symfony-toolkit/symfony-scaffold.fish ~/.config/fish/functions/
+ln -s /path/to/symfony-toolkit/skills/* ~/.pi/agent/skills/
 ```
 
-**B. Classic install** (function available in every shell):
-```sh
-cp symfony-scaffold.fish ~/.config/fish/functions/
-rm -rf ~/.config/fish/symfony-scaffold && cp -r templates ~/.config/fish/symfony-scaffold
-```
+The function finds its templates via `$SYMFONY_SCAFFOLD_TEMPLATES`, else `templates/` next to the function file (symlinks resolved). No other fallback.
 
-**C. Custom template location:**
-```sh
-export SYMFONY_SCAFFOLD_TEMPLATES=/wherever/templates
-```
-
-**D. Agent skills (pi):**
-```sh
-cp -r skills/* ~/.pi/agent/skills/
-```
+One-off, no install: `source /path/to/symfony-toolkit/symfony-scaffold.fish`
 
 ## Usage
 
@@ -48,4 +35,4 @@ Flow: `symfony new --webapp` -> copy templates -> patch Caddyfile/services.yaml/
 
 ## Maintaining templates
 
-Edit files in `templates/` and reinstall (second command above). To sync the linter config from a working project: copy its `mago.toml` over `templates/mago.toml` (`mago.updater.toml` is intentionally not a template).
+Edit files in `templates/` directly; the installed symlinks pick changes up immediately (no reinstall). To sync the linter config from a working project: copy its `mago.toml` over `templates/mago.toml` (`mago.updater.toml` is intentionally not a template).
