@@ -126,15 +126,50 @@ install_just() {
 
 # --- Install FrankenPHP ---
 
+# Allow FrankenPHP to bind privileged ports (80/443) without root
+ensure_frankenphp_cap() {
+    local fp_bin
+    hash -r 2>/dev/null || true
+    fp_bin="$(command -v frankenphp || true)"
+
+    if [[ -z "$fp_bin" ]]; then
+        warn "frankenphp not found in PATH - skipping cap_net_bind_service"
+        return 0
+    fi
+    fp_bin="$(readlink -f "$fp_bin")"
+
+    # setcap/getcap live in /usr/sbin, often not on a non-root user's PATH
+    local setcap getcap
+    setcap="$(command -v setcap || ls /usr/sbin/setcap /sbin/setcap 2>/dev/null | head -1)"
+    getcap="$(command -v getcap || ls /usr/sbin/getcap /sbin/getcap 2>/dev/null | head -1)"
+
+    if [[ -z "$setcap" ]]; then
+        warn "setcap not available (install libcap) - skipping privileged port setup"
+        return 0
+    fi
+
+    # Already set? nothing to do (avoids a needless sudo prompt)
+    if [[ -n "$getcap" ]] && "$getcap" "$fp_bin" 2>/dev/null | grep -q cap_net_bind_service; then
+        ok "FrankenPHP already allowed to bind privileged ports"
+        return 0
+    fi
+
+    sudo "$setcap" cap_net_bind_service=+ep "$fp_bin" \
+        && ok "FrankenPHP may bind privileged ports ($fp_bin)" \
+        || warn "Could not setcap on $fp_bin"
+}
+
 install_frankenphp() {
     if command_exists frankenphp; then
         ok "FrankenPHP: $(frankenphp version 2>&1 | head -1)"
+        ensure_frankenphp_cap
         return 0
     fi
 
     info "Installing FrankenPHP..."
     curl -fsSL https://frankenphp.dev/install.sh | sh
     [[ -f ./frankenphp ]] && sudo mv ./frankenphp /usr/local/bin/frankenphp
+    ensure_frankenphp_cap
     ok "FrankenPHP installed"
 }
 
