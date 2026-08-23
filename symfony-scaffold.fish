@@ -19,7 +19,10 @@
 #   6. just init
 #
 # Usage: symfony-scaffold <project-dir> [extra `symfony new` flags...]
-# Templates live in ~/.config/fish/symfony-scaffold/
+# Templates resolved in order:
+#   1. $SYMFONY_SCAFFOLD_TEMPLATES
+#   2. templates/ next to this function (repo checkout)
+#   3. ~/.config/fish/symfony-scaffold/
 
 function symfony-scaffold --description 'Scaffold a new FrankenPHP Symfony app'
     set -l name $argv[1]
@@ -28,7 +31,17 @@ function symfony-scaffold --description 'Scaffold a new FrankenPHP Symfony app'
         return 1
     end
 
-    set -l tpl $HOME/.config/fish/symfony-scaffold
+    # Template dir: $SYMFONY_SCAFFOLD_TEMPLATES > templates/ next to this function
+    # (repo checkout) > ~/.config/fish/symfony-scaffold (classic install)
+    set -l tpl $SYMFONY_SCAFFOLD_TEMPLATES
+    if test -z "$tpl"
+        set -l funcfile (status filename)
+        if test -n "$funcfile" -a -d (dirname $funcfile)/templates
+            set tpl (dirname $funcfile)/templates
+        else
+            set tpl $HOME/.config/fish/symfony-scaffold
+        end
+    end
     if not test -d $tpl
         echo 'ERROR: template dir not found: '$tpl >&2
         return 1

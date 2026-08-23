@@ -13,10 +13,28 @@ Scaffolds a brand-new FrankenPHP Symfony app (Symfony 8.1, `symfony new --webapp
 
 ## Install
 
+The function finds its templates in this order: `$SYMFONY_SCAFFOLD_TEMPLATES` > `templates/` next to the function file (repo checkout) > `~/.config/fish/symfony-scaffold/`.
+
+**A. Use straight from the repo** (no install):
+```sh
+source /path/to/symfony-toolkit/symfony-scaffold.fish
+symfony-scaffold my-app
+```
+
+**B. Classic install** (function available in every shell):
 ```sh
 cp symfony-scaffold.fish ~/.config/fish/functions/
 rm -rf ~/.config/fish/symfony-scaffold && cp -r templates ~/.config/fish/symfony-scaffold
-cp -r skills/* ~/.pi/agent/skills/   # agent skills (pi)
+```
+
+**C. Custom template location:**
+```sh
+export SYMFONY_SCAFFOLD_TEMPLATES=/wherever/templates
+```
+
+**D. Agent skills (pi):**
+```sh
+cp -r skills/* ~/.pi/agent/skills/
 ```
 
 ## Usage
