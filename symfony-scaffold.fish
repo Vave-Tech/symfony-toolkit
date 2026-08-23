@@ -4,7 +4,7 @@
 #   1. `symfony new --webapp` (symfony CLI) for the app itself
 #      (Symfony 8.1: plain `symfony new` is minimal; --webapp = doctrine+migrations,
 #       twig, asset-mapper+stimulus, messenger, mailer, security, ...)
-#   2. Copies: Justfile, setup.sh, Caddyfile, mago.toml,
+#   2. Copies: Justfile, setup.sh, Caddyfile, mago.toml, AGENTS.md,
 #      src/Command/Generate{Diff,Squash}MigrationCommand.php,
 #      src/Trait/DoctrineNamespaceTrait.php,
 #      src/Entity/AbstractEntity.php,
@@ -54,7 +54,7 @@ function symfony-scaffold --description 'Scaffold a new FrankenPHP Symfony app'
 
     # --- 2. Copy stack files ---
     echo '== Copying stack files =='
-    cp $tpl/Justfile $tpl/setup.sh $tpl/Caddyfile $tpl/mago.toml .
+    cp $tpl/Justfile $tpl/setup.sh $tpl/Caddyfile $tpl/mago.toml $tpl/AGENTS.md .
     touch mago.updater.toml
     mkdir -p src/Command src/Trait src/Entity src/Repository
     cp $tpl/src/Command/GenerateDiffMigrationCommand.php src/Command/
