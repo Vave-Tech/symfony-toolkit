@@ -11,14 +11,31 @@ Scaffolds a brand-new FrankenPHP Symfony app (Symfony 8.1, `symfony new --webapp
   - `doctrine-entity-writer` — entity conventions on top of `AbstractEntity`/`AbstractRepository` (public properties, translations, indexes)
   - `update-scaffold-mago-toml` — sync `mago.toml` from a working project into the scaffold templates
 
+## Requirements
+
+- [fish](https://fishshell.com/) — the scaffold function
+- [symfony CLI](https://symfony.com/download) — the function wraps `symfony new`
+- Agent skills are optional; they follow the `SKILL.md` convention, so any harness that reads them works
+
 ## Install
 
 Symlink the function and the skills. The repo stays the single source of truth; edits apply immediately:
 
 ```sh
+# scaffold function (fish)
 ln -s /path/to/symfony-toolkit/symfony-scaffold.fish ~/.config/fish/functions/
+
+# agent skills, into your harness's skills dir
 ln -s /path/to/symfony-toolkit/skills/* ~/.pi/agent/skills/
 ```
+
+| Harness | Skills dir |
+|---|---|
+| pi | `~/.pi/agent/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| opencode | `~/.config/opencode/skills/` (or per-project `.opencode/skills/`) |
+
+Harnesses without skills support still get the essentials: every scaffolded project ships an AGENTS.md with the key conventions inlined.
 
 The function finds its templates via `$SYMFONY_SCAFFOLD_TEMPLATES`, else `templates/` next to the function file (symlinks resolved). No other fallback.
 
