@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Vytrvalec Server - One-command setup
+# Symfony Toolkit - One-command setup
 # Installs: just, fnm+Node.js, FrankenPHP, Composer
 # Uses FrankenPHP's bundled PHP for everything (no system PHP needed)
 
@@ -245,7 +245,7 @@ main() {
 
     echo ""
     echo -e "${CYAN}╔══════════════════════════════════════════╗${NC}"
-    echo -e "${CYAN}║   Vytrvalec Server - Setup              ║${NC}"
+    echo -e "${CYAN}║   Symfony Toolkit Setup                  ║${NC}"
     echo -e "${CYAN}╚══════════════════════════════════════════╝${NC}"
     echo ""
 
