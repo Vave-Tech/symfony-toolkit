@@ -6,12 +6,17 @@ Scaffolds a brand-new FrankenPHP Symfony app (Symfony 8.1, `symfony new --webapp
 
 - `symfony-scaffold.fish` — the `symfony-scaffold <project-dir> [flags...]` fish function
 - `templates/` — files copied/patched into every new app (Caddyfile, Justfile, mago.toml, setup.sh, `src/Command/`, `src/Trait/`, `src/Entity/AbstractEntity.php`, `src/Repository/AbstractRepository.php`)
+- `skills/` — companion AI agent skills (pi/codex-style `SKILL.md`):
+  - `symfony-controller-scaffold` — invokable-controller conventions (class-level `#[Route(name: self::ROUTE)]`, `public const string ROUTE`, verb-first naming, form/DTO/handler pieces, Doctrine base classes)
+  - `doctrine-entity-writer` — entity conventions on top of `AbstractEntity`/`AbstractRepository` (public properties, translations, indexes)
+  - `update-scaffold-mago-toml` — sync `mago.toml` from a working project into the scaffold templates
 
 ## Install
 
 ```sh
 cp symfony-scaffold.fish ~/.config/fish/functions/
 rm -rf ~/.config/fish/symfony-scaffold && cp -r templates ~/.config/fish/symfony-scaffold
+cp -r skills/* ~/.pi/agent/skills/   # agent skills (pi)
 ```
 
 ## Usage
