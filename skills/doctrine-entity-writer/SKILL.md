@@ -1,9 +1,9 @@
 ---
 name: "doctrine-entity-writer"
 description: "Write Doctrine entities in a FrankenPHP Symfony app following house conventions: AbstractEntity, public properties, translation entities, AbstractRepository and indexes."
-version: 4
+version: 5
 created: "2026-08-15"
-updated: "2026-08-15"
+updated: "2026-12-05"
 ---
 # Doctrine Entity Writer
 
@@ -203,22 +203,7 @@ final class Submission extends AbstractEntity
 `#[SensitiveParameter]` on any constructor parameter or setter that carries a token (user password, tokens, anything security related).
 
 ## Repository (mandatory companion for standalone entities)
-`App\Repository\{name}Repository`:
-```php
-/**
- * @extends AbstractRepository<{name}>
- */
-final class {name}Repository extends AbstractRepository
-{
-    public function __construct(ManagerRegistry $registry)
-    {
-        parent::__construct($registry, {name}::class);
-    }
-}
-```
-- `AbstractRepository` (template-typed over `AbstractEntity`) provides `save($entity, bool $flush = false)` and `remove($entity, bool $flush = false)` — use these instead of raw EM persist/flush
-- Inject other repositories/services via constructor before `parent::__construct($registry, ...)`
-- Translation child entities have **no** repository — they are only reached through cascade
+`RepositoryReference.php` in this skill directory is the whole class — copy it to `src/Repository/{name}Repository.php`, substituting `{name}`. Its header carries the rules: inherited `save()`/`remove()` instead of raw EM calls, constructor injection order, and no repository for translation or cascaded child entities.
 
 ## After writing the entity
 1. `just fmt` — mago formatter
