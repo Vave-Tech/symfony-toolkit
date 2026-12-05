@@ -1,7 +1,7 @@
 ---
 name: "doctrine-entity-writer"
 description: "Write Doctrine entities in a FrankenPHP Symfony app following house conventions: AbstractEntity, public properties, translation entities, AbstractRepository and indexes."
-version: 5
+version: 6
 created: "2026-08-15"
 updated: "2026-12-05"
 ---
@@ -11,7 +11,6 @@ updated: "2026-12-05"
 Use when creating a new Doctrine entity or modifying an existing one in `src/Entity/` of a FrankenPHP Symfony app (the stack scaffolded by `symfony-scaffold`), adding relations, translation (multilingual) entities, indexes, custom column types, or companion repositories.
 
 ## Core Conventions (shared by all entities)
-- `declare(strict_types=1);` + `namespace App\Entity;`
 - `final class {name} extends AbstractEntity` — `App\Entity\AbstractEntity` is an empty `@internal` marker; every entity extends it
 - `#[ORM\Entity(repositoryClass: {name}Repository::class)]` — except owned translation/child entities, which use bare `#[ORM\Entity]`
 - **Public typed properties, no getters/setters** (only when a framework interface forces them, e.g. `User` implements `UserInterface`)
@@ -19,8 +18,6 @@ Use when creating a new Doctrine entity or modifying an existing one in `src/Ent
 - Explicit default values on optional fields: `= null`, `= false`, `= 0`, `= ''`
 - Constructor sets ALL state: required params first, optional params with defaults after
 - Every `Collection` property initialized with `new ArrayCollection()` in the constructor
-- API-facing entities get a `toResponseObject(...): {action}ResponseDto` method and `use OpenApi\Attributes as OA;` with `#[OA\Property]` (optionally `example:`) on exposed columns
-- `{action}` is by default "Default" - so the name in the entity would become `DefaultResponseDto`
 - Naming strategy is `underscore_number_aware` (`uploadedAt` → `uploaded_at`), so plain `#[ORM\Column]` infers the snake_case column name
 
 ## Templates
@@ -33,10 +30,8 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Dto\{name}\Response\{action}ResponseDto;
 use App\Repository\{name}Repository;
 use Doctrine\ORM\Mapping as ORM;
-use OpenApi\Attributes as OA;
 
 #[ORM\Entity(repositoryClass: {name}Repository::class)]
 final class {name} extends AbstractEntity
@@ -57,20 +52,10 @@ final class {name} extends AbstractEntity
         $this->name = $name;
         $this->active = $active;
     }
-
-    public function toResponseObject(): {action}ResponseDto
-    {
-        return new {action}ResponseDto(
-            $this->id,
-            $this->name,
-            $this->active,
-        );
-    }
 }
 ```
 
 ### Identifier choices
-- Auto-increment: `#[ORM\Id] #[ORM\GeneratedValue] #[ORM\Column] public private(set) int $id;`
 - UUID: `#[ORM\Id] #[ORM\Column(type: UuidType::NAME)] public private(set) Uuid $uuid;` — set `$this->uuid = Uuid::v7();` in the constructor; `UuidType` is `Symfony\Bridge\Doctrine\Types\UuidType`
 - Composite PK: multiple `#[ORM\Id]` properties
 - OneToOne-FK-as-PK: `#[ORM\Id] #[ORM\OneToOne] #[ORM\JoinColumn] public Season $season;`
@@ -134,7 +119,7 @@ final class {name}Translation extends AbstractEntity
     }
 }
 ```
-Parent constructor takes an `CreateTranslationDto` and loops its locales:
+Parent constructor takes `App\Dto\{name}\Translation\Create\RequestDto` and loops its locales:
 ```php
 foreach ($translations->name->toArray() as $locale => $value) {
     \assert($value !== null, 'The translation value cannot be null');
@@ -153,7 +138,7 @@ public function addTranslation(Translation $translation): void
     $this->translations->set($translation->locale, $translation);
 }
 ```
-Responses flatten translations with `TranslationObjectDto::fromArray(\array_column($this->translations->toArray(), 'name', 'locale'))`.
+Responses flatten translations with `App\Dto\{name}\Translation\Create\ResponseDto::fromArray(\array_column($this->translations->toArray(), 'name', 'locale'))`.
 
 ### Bidirectional collection add/remove (Season pattern)
 ```php
@@ -218,8 +203,7 @@ final class Submission extends AbstractEntity
 5. Using `DateTimeImmutable` for DB columns — the house style is mutable `\DateTime` + `Types::DATETIME_MUTABLE`
 6. Translation child without `indexBy: 'locale'` on the parent side, or missing the `containsKey` guard in `addTranslation`
 7. Custom DBAL type not registered in `config/packages/doctrine.yaml` under `dbal.types`
-8. Missing `#[OA\Property]` on API responses (OpenAPI doc is generated from attributes)
-9. Skipping `just lint`/`just analyze` — mago's doctrine integration catches most mapping mistakes
+8. Skipping `just lint`/`just analyze` — mago's doctrine integration catches most mapping mistakes
 
 ## Verification
 - `just lint` and `just analyze` pass with no new findings

@@ -12,7 +12,7 @@ Run all three and fix everything they report:
 
 ## Use the project skills
 
-- New controller/route (list/create/edit): follow the `symfony-controller-scaffold` skill — class-level `#[Route(name: self::ROUTE)]`, `public const string ROUTE`, constructor-promoted dependencies, single `__invoke`, verb-first naming.
+- New controller/route (list/detail/create/update/delete): follow the `symfony-controller-scaffold` skill — class-level `#[Route(name: self::ROUTE)]`, `public const string ROUTE`, constructor-promoted dependencies, single `__invoke`, verb-first naming.
 - New or modified Doctrine entity/repository: follow the `doctrine-entity-writer` skill — extend `AbstractEntity`, use `AbstractRepository`, public properties.
 - Tooling config drift: `update-scaffold-mago-toml` skill syncs `mago.toml` back into the scaffold templates.
 
