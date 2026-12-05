@@ -16,6 +16,7 @@ Use when adding a new controller, route, or admin/CRUD endpoint to a Symfony pro
 - URL path: /administration/<entity> (index), /create, /edit/{entity}, /delete/{entity}; nest child resources (/administration/shop/{shop}/store/create); public auth routes like /identity/auth/login.
 - Methods: [Request::METHOD_GET] for read-only; [Request::METHOD_GET, Request::METHOD_POST] for forms. Always Request::METHOD_* constants, never plain strings.
 - Check an existing sibling controller in the same directory first and mirror its exact style (route-name pluralization, path shape).
+- Class names never repeat the domain that already lives in the namespace: inside App\Controller\MainMenu\ it is ListController (not ListMainMenuController), the handler is ListHandler, and the DTOs are ListResponseDto / ParentDto — not ListMainMenuResponseDto / MainMenuParentDto.
 2. Create the controller file from this GET-only skeleton:
 
 <?php
