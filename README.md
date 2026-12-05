@@ -6,10 +6,10 @@ Scaffolds a brand-new FrankenPHP Symfony app (Symfony 8.1, `symfony new --webapp
 
 - `symfony-scaffold.fish` — the `symfony-scaffold <project-dir> [flags...]` fish function
 - `templates/` — files copied/patched into every new app (Caddyfile, Justfile, mago.toml, AGENTS.md, setup.sh, `src/Command/`, `src/Trait/`, `src/Entity/AbstractEntity.php`, `src/Repository/AbstractRepository.php`)
-- `skills/` — companion AI agent skills (pi/codex-style `SKILL.md`):
-  - `symfony-controller-scaffold` — invokable-controller conventions (class-level `#[Route(name: self::ROUTE)]`, `public const string ROUTE`, verb-first naming, form/DTO/handler pieces, Doctrine base classes)
-  - `doctrine-entity-writer` — entity conventions on top of `AbstractEntity`/`AbstractRepository` (public properties, translations, indexes)
-  - `update-scaffold-mago-toml` — sync `mago.toml` from a working project into the scaffold templates
+- `skills/` — companion AI agent skills (pi/codex-style `SKILL.md`); two of them ship copy-out templates beside the `SKILL.md`:
+  - `symfony-controller-scaffold` — invokable-controller conventions (class-level `#[Route(name: self::ROUTE)]`, `public const string ROUTE`, verb-first naming, JSON API with `$this->json()` and `#[MapRequestPayload]`, DTO/form/handler pieces, Doctrine base classes). Bundled: `ListController.php`, `DetailController.php`, `CreateController.php`, `UpdateController.php`, `DeleteController.php` — minimal controllers wired to their handlers and Request/Response DTOs, copied into `src/Controller/<Domain>/<Subdomain>/` (concrete `Product` names; rename on copy)
+  - `doctrine-entity-writer` — entity conventions on top of `AbstractEntity`/`AbstractRepository` (public properties, translations, indexes). Bundled: `RepositoryReference.php` — the whole repository class, copied into `src/Repository/{name}Repository.php` (`{name}` placeholders)
+  - `update-scaffold-mago-toml` — sync `mago.toml` from a working project into the scaffold templates (no bundled files)
 
 ## Requirements
 
@@ -35,7 +35,7 @@ ln -s /path/to/symfony-toolkit/skills/* ~/.pi/agent/skills/
 | Claude Code | `~/.claude/skills/` |
 | opencode | `~/.config/opencode/skills/` (or per-project `.opencode/skills/`) |
 
-Harnesses without skills support still get the essentials: every scaffolded project ships an AGENTS.md with the key conventions inlined.
+Harnesses without skills support still get the essentials: every scaffolded project ships an AGENTS.md with the key conventions inlined. The bundled templates are not copied by `symfony-scaffold` — they live in the skill directories and are copied by hand (or by the agent) into a project when scaffolding a controller or repository.
 
 The function finds its templates via `$SYMFONY_SCAFFOLD_TEMPLATES`, else `templates/` next to the function file (symlinks resolved). No other fallback.
 
