@@ -325,7 +325,7 @@ unchecked-exception-classes = []
 allow-operator-overloading = false
 no-boolean-literal-comparison = false
 allow-implicit-pipe-callable-types = false
-allow-side-effects-in-conditions = false
+allow-side-effects-in-conditions = true
 
 performance = {
   saturation-complexity-threshold = 8192,
