@@ -319,7 +319,7 @@ find-overly-wide-return-types = true
 find-overly-wide-throw-types = true
 check-dead-catch = true
 check-throw-type-covariance = true
-strict-arithmetic = true
+strict-arithmetic = false # NOTE: widens every int operation to `int|float` (PHP overflow), with no magnitude analysis, so plain `+=` accumulators into int properties all error
 unchecked-exceptions = ["Error"]
 unchecked-exception-classes = []
 allow-operator-overloading = false
