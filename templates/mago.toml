@@ -8,11 +8,9 @@ includes = ["vendor", "var"]
 excludes = [
   "vendor/nikic/fast-route/test",
   "vendor/composer/autoload_classmap.php",
-  # "vendor/google/common-protos/metadata",
-  "vendor/google/gax/metadata",
-  # "vendor/google/longrunning/metadata",
-  "vendor/symfony/cache/Traits/ValueWrapper.php",
   "vendor/composer/autoload_static.php",
+  "vendor/google/gax/metadata",
+  "vendor/symfony/cache/Traits/ValueWrapper.php",
 ]
 
 [formatter]
@@ -28,7 +26,7 @@ line-before-binary-operator = true
 indent-binary-expression-continuation = true
 
 [linter]
-integrations = ["symfony", "amphp", "phpunit", "doctrine"]
+integrations = ["symfony", "phpunit"]
 
 [linter.rules]
 too-many-properties = { "enabled" = false }
@@ -50,6 +48,7 @@ trait-name = { psr = true }
 interface-name = { psr = true }
 class-name = { psr = true }
 prefer-early-continue = { enabled = true, max_allowed_statements = 1 }
+prefer-early-return = { enabled = true }
 no-isset = { enabled = false }
 file-name = { enabled = true }
 single-class-per-file = { enabled = true }
@@ -75,19 +74,225 @@ no-unused-closure-capture = { enabled = true }
 no-unused-global = { enabled = true }
 no-unused-static = { enabled = true }
 prefer-array-spread = { enabled = true }
-prefer-early-return = { enabled = true }
 suspicious-explode-arguments = { enabled = true }
 no-duplicate-match-arm = { enabled = true }
 prefer-datetimeimmutable-create-from-timestamp = { enabled = true }
+
+disallowed-functions = { enabled = true, extensions = [], functions = [] }
+disallowed-type-instantiation = { enabled = false, types = [] }
+
+ambiguous-constant-access = { enabled = true }
+# use-dedicated-expectation = { enabled = true } NOTE: PEST
+# use-simpler-expectation = { enabled = true } NOTE: PEST
+# use-specific-expectations = { enabled = true } NOTE: PEST
+# no-only = { enabled = true } NOTE: PEST
+
+# prepared-sql = { enabled = false } NOTE: WORDPRESS
+# use-wp-functions = { enabled = true } NOTE: WORDPRESS
+# no-direct-db-query = { enabled = true } NOTE: WORDPRESS
+# no-db-schema-change = { enabled = true } NOTE: WORDPRESS
+# no-unescaped-output = { enabled = true } NOTE: WORDPRESS
+# no-roles-as-capabilities = { enabled = true } NOTE: WORDPRESS
+# nonce-verification = { enabled = false, custom-nonce-functions = [] } NOTE: WORDPRESS
+# validated-sanitized-input = { enabled = false, custom-sanitization-functions = [], custom-unslash-sanitization-functions = [] } NOTE: WORDPRESS
+
+# prefer-anonymous-migration = { enabled = false } NOTE: Laravel
+# prefer-array-validation-rules = { enabled = true } NOTE: Laravel
+# prefer-casts-method = { enabled = true } NOTE: Laravel
+# prefer-dedicated-status-assertion = { enabled = true } NOTE: Laravel
+# prefer-fake-helper = { enabled = true, level = "Note" } NOTE: Laravel
+# prefer-view-array = { enabled = true, level = "Help" } # NOTE: Laravel
+# no-implicit-model-query = { enabled = true } NOTE: Laravel
+# middleware-in-routes = { enabled = true } NOTE: Laravel
+# no-request-all = { enabled = true, } NOTE: Laravel
+
+# psl-array-functions = { enabled = true } NOTE: PSL
+# psl-data-structures = { enabled = true } NOTE: PSL
+# psl-datetime = { enabled = true } NOTE: PSL
+# psl-math-functions = { enabled = true } NOTE: PSL
+# psl-output = { enabled = true } NOTE: PSL
+# psl-randomness-functions = { enabled = true } NOTE: PSL
+# psl-regex-functions = { enabled = true } NOTE: PSL
+# psl-sleep-functions = { enabled = true } NOTE: PSL
+# psl-string-functions = { enabled = true } NOTE: PSL
+
+strict-assertions = { enabled = true } # NOTE: PHPUnit
+use-specific-assertions = { enabled = true } # NOTE: PHPUnit
+
+
+prefer-interface = { enabled = true } # NOTE: Symfony
+
+
+array-style = { enabled = true, style = "short" }
+assertion-style = { enabled = true, style = "static" }
+block-statement = { enabled = true }
+braced-string-interpolation = { enabled = true }
+combine-consecutive-issets = { enabled = true }
+constant-name = { enabled = true }
+enum-name = { enabled = true }
+excessive-nesting = { enabled = true, level = "Error", threshold = 5 }
+final-controller = { enabled = true }
+loop-does-not-iterate = { enabled = true }
+lowercase-keyword = { enabled = true, level = "Error" }
+no-debug-symbols = { enabled = true, level = "Error" }
+no-request-variable = { enabled = true, level = "Error" }
+no-shell-execute-string = { enabled = true, level = "Error" }
+no-short-opening-tag = { enabled = true, level = "Error" }
+no-sprintf-concat = { enabled = true }
+optional-param-order = { enabled = true, level = "Error" }
+deprecated-cast = { enabled = true }
+deprecated-shell-execute-string = { enabled = true }
+deprecated-switch-semicolon = { enabled = true }
+prefer-explode-over-preg-split = { enabled = true, level = "Error" }
+no-void-reference-return = { enabled = true }
+no-underscore-class = { enabled = true }
+no-trailing-space = { enabled = true, level = "Error" }
+no-redundant-write-visibility = { enabled = true }
+no-redundant-string-concat = { enabled = true }
+no-redundant-binary-string-prefix = { enabled = true }
+no-redundant-parentheses = { enabled = true }
+no-redundant-method-override = { enabled = true }
+no-redundant-isset = { enabled = true }
+no-redundant-nullsafe = { enabled = true }
+no-redundant-math = { enabled = true }
+no-redundant-label = { enabled = true }
+no-redundant-literal-return = { enabled = true }
+no-redundant-final = { enabled = true }
+no-redundant-file = { enabled = true }
+no-redundant-continue = { enabled = true }
+no-redundant-block = { enabled = true }
+no-redundant-yield-from = { enabled = true }
+no-self-assignment = { enabled = true }
+no-unused-return-value = { enabled = true }
+no-protected-in-final = { enabled = true }
 redundant-static = { enabled = true }
+no-php-tag-terminator = { enabled = true }
+no-noop = { enabled = true }
+no-multi-assignments = { enabled = true }
+no-nested-ternary = { enabled = true }
+no-hash-emoji = { enabled = true }
+no-hash-comment = { enabled = true }
+no-goto = { enabled = true }
+no-global = { enabled = true }
+no-ffi = { enabled = true }
+no-eval = { enabled = true }
+no-error-control-operator = { enabled = true }
+no-empty = { enabled = true }
+no-empty-loop = { enabled = true }
+no-missing-format-argument = { enabled = true }
+no-empty-comment = { enabled = true, preserve-single-line-comments = false }
+no-empty-catch-clause = { enabled = true }
+no-closing-tag = { enabled = true }
+no-assign-in-argument = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-function = { enabled = true, namespaced = false }
+no-alias-function = { enabled = true }
+lowercase-type-hint = { enabled = true }
+identity-comparison = { enabled = true }
+ineffective-format-ignore-next = { enabled = true }
+ineffective-format-ignore-region = { enabled = true }
+inline-variable-return = { enabled = true }
+instanceof-stringable = { enabled = true }
+invalid-open-tag = { enabled = true }
+no-legacy-constructor = { enabled = true }
+function-name = { enabled = true, camel = false, either = false }
+explicit-nullable-param = { enabled = true }
+explicit-octal = { enabled = true }
+prefer-static-closure = { enabled = true }
+prefer-test-attribute = { enabled = true }
+prefer-while-loop = { enabled = true }
+str-contains = { enabled = true }
+str-starts-with = { enabled = true }
+strict-behavior = { enabled = true, allow-loose-behavior = false }
+strict-types = { enabled = true, allow-disabling = false }
+tagged-fixme = { enabled = true }
+tagged-todo = { enabled = true }
 too-many-enum-cases = { enabled = false }
+valid-docblock = { enabled = true }
+variable-name = { enabled = true, camel = true, check-parameters = true, either = false }
+constant-condition = { enabled = true }
+no-ini-set = { enabled = true }
+no-inline = { enabled = true, level = "Error" }
+
+no-side-effects-with-declarations = {
+  enabled = true,
+  allow-class-alias = true,
+  allow-class-exists = true,
+  allow-conditional-declarations = false
+}
+
+no-insecure-comparison = { enabled = true }
+no-literal-password = { enabled = true }
+tainted-data-to-sink = { enabled = true, known-sink-functions = ["printf"] }
+
+property-name = {
+  enabled = true,
+  level = "Help",
+  camel = true,
+  either = false
+}
+
+no-unsafe-finally = { enabled = true }
+
+no-service-state-mutation = {
+  enabled = true,
+  allowed-methods = ["__construct"],
+  exclude-namespaces = [],
+  include-namespaces = [],
+  reset-interfaces = ["Symfony\\Contracts\\Service\\ResetInterface"]
+}
+
+use-compound-assignment = { enabled = true }
+require-preg-quote-delimiter = { enabled = true }
+string-style = { enabled = true, style = "interpolation" }
+readable-literal = { enabled = true, min-digits = 5 }
+no-short-bool-cast = { enabled = true }
+no-alternative-syntax = { enabled = true }
+prefer-pre-increment = { enabled = true }
+prefer-self-return-type = { enabled = true }
+prefer-self = { enabled = true }
+prefer-null-coalescing-assignment = { enabled = true }
+switch-continue-to-break = { enabled = true }
+no-null-property-init = { enabled = true }
+
+missing-docs = {
+  enabled = false,
+  classes = false,
+  constants = true,
+  enum-cases = true,
+  enums = false,
+  exclusions = {
+    functions = [],
+    classes = [],
+    interfaces = [],
+    traits = [],
+    enums = [],
+    enum-cases = [],
+    constants = [],
+    statics = [],
+    methods = [],
+    properties = []
+  },
+  functions = true,
+  interfaces = false,
+  methods = true,
+  properties = true,
+  statics = true,
+  traits = false
+}
+
+no-literal-namespace-string = { enabled = true }
 
 [analyzer]
+excludes = []
+ignore = []
+
 find-unused-expressions = true
 find-unused-definitions = true
 analyze-dead-code = true
 memoize-properties = true
-check-throws = false # NOTE: we cannot use this because symfony abuses exceptions
+check-throws = false
 check-missing-override = true
 find-unused-parameters = true
 strict-list-index-checks = true
@@ -105,10 +310,33 @@ check-name-casing = true
 strict-array-index-existence = true
 allow-array-truthy-operand = false
 
-# TODO: enable this one later probably
-# allow-side-effects-in-conditions = false
-
-
 class-initializers = ["__construct", "setContainer"]
 plugins = ["standard", "std", "php-stdlib", "psr-container"]
+
+minimum-fail-level = "Error"
+disable-default-plugins = false
+find-overly-wide-return-types = true
+find-overly-wide-throw-types = true
+check-dead-catch = true
+check-throw-type-covariance = true
+strict-arithmetic = true
+unchecked-exceptions = ["Error"]
+unchecked-exception-classes = []
+allow-operator-overloading = false
+no-boolean-literal-comparison = false
+allow-implicit-pipe-callable-types = false
+allow-side-effects-in-conditions = false
+
+performance = {
+  saturation-complexity-threshold = 8192,
+  disjunction-complexity-threshold = 4096,
+  negation-complexity-threshold = 4096,
+  consensus-limit-threshold = 256,
+  formula-size-threshold = 512,
+  string-combination-threshold = 128,
+  integer-combination-threshold = 128,
+  array-combination-threshold = 32,
+  loop-assignment-depth-threshold = 2,
+  slow-file-warning-threshold-ms = 5000
+}
 
